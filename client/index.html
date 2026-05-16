@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>AI Website Builder</title>
+
+<meta name="title"
+      content="AI Website Builder">
+
+<meta name="description"
+      content="Create modern websites instantly using AI. Generate HTML, CSS and JavaScript websites with one click.">
+
+<meta name="keywords"
+      content="AI Website Builder, Groq AI, HTML Generator, Website Generator, AI Coding">
+
+<meta name="author"
+      content="Sameer">
+
+<meta name="robots"
+      content="index, follow">
+
+<!-- THEME -->
+<meta name="theme-color"
+      content="#080c12">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type"
+      content="website">
+
+<meta property="og:title"
+      content="AI Website Builder">
+
+<meta property="og:description"
+      content="Generate modern websites instantly using AI.">
+
+<meta property="og:image"
+      content="preview.png">
+
+<meta property="og:url"
+      content="https://yourwebsite.com">
+
+<!-- TWITTER -->
+<meta name="twitter:card"
+      content="summary_large_image">
+
+<meta name="twitter:title"
+      content="AI Website Builder">
+
+<meta name="twitter:description"
+      content="Generate websites instantly using AI.">
+
+<meta name="twitter:image"
+      content="preview.png">
+
+<!-- FAVICON -->
+<link rel="icon"
+      href="favicon.png">
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Builder</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="./Screenshot 2026-05-16 083654.png">
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">sam</div>
+
+        <span>
+            AI <span class="accent">WebCraft</span> 
+        </span>
+        <span>
+            <span class="accent">Website</span> Builder
+        </span>
+    </div>
+    <div class="credits-box">
+
+    ⚡ Credits:
+    <span id="creditsCount">
+        0
+    </span>
+
+</div>
+    <div class="status-bar">
+        <div class="status-dot"></div>
+        llama-3.3-70b-versatile
+    </div>
+    <button id="loginBtn" class="login-btn">
+    Login With Google
+</button>
+
+</header>
+
+<main>
+
+    <!-- LEFT PANEL -->
+    <div class="prompt-panel">
+
+        <div class="panel-header">
+            Prompt
+        </div>
+
+        <div class="prompt-area">
+
+            <div class="prompt-label">
+                Describe your website
+            </div>
+
+            <textarea
+                id="promptInput"
+                rows="10"
+                placeholder="Create a modern portfolio website with hero section, projects and contact form..."
+            ></textarea>
+
+            <div class="error-msg" id="errorMsg"></div>
+
+            <div class="presets-label">
+                Quick Presets
+            </div>
+
+            <div class="presets">
+
+                <button class="preset-chip"
+                        onclick="setPreset('landing')">
+                    🚀 Landing
+                </button>
+
+                <button class="preset-chip"
+                        onclick="setPreset('portfolio')">
+                    💼 Portfolio
+                </button>
+
+                <button class="preset-chip"
+                        onclick="setPreset('dashboard')">
+                    📊 Dashboard
+                </button>
+
+                <button class="preset-chip"
+                        onclick="setPreset('blog')">
+                    ✍ Blog
+                </button>
+
+            </div>
+
+            <!-- ATTACH -->
+            <div class="attach-wrapper">
+
+                <button class="attach-btn"
+                        onclick="toggleAttachMenu()">
+                    +
+                </button>
+
+                <div class="attach-menu"
+                     id="attachMenu">
+
+                    <button onclick="pickImage()">
+                        🖼 Image
+                    </button>
+
+                    <button onclick="pickDoc()">
+                        📄 Document
+                    </button>
+
+                    <button onclick="pickCode()">
+                        💻 Code
+                    </button>
+
+                </div>
+            </div>
+
+            <button class="generate-btn"
+                    id="generateBtn"
+                    onclick="generateWebsite()">
+
+                ⚡ Generate Website
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+
+        <div class="tab-bar">
+
+            <div class="tab active"
+                 id="tab-code"
+                 onclick="switchTab('code')">
+                Code
+            </div>
+
+            <div class="tab"
+                 id="tab-preview"
+                 onclick="switchTab('preview')">
+                Preview
+            </div>
+
+            <div class="tab"
+                 id="tab-split"
+                 onclick="switchTab('split')">
+                Split
+            </div>
+
+            <div class="tab-spacer"></div>
+
+            <button class="copy-btn"
+                    onclick="copyCode()">
+                Copy
+            </button>
+
+            <button class="download-btn"
+                    onclick="downloadHTML()">
+                Download
+            </button>
+
+        </div>
+
+        <!-- CODE PANEL -->
+        <div class="panel active"
+             id="panel-code">
+
+            <div class="code-container">
+
+                <div class="empty-state"
+                     id="emptyState">
+
+                    <div class="empty-icon">
+                        💻
+                    </div>
+
+                    <div class="empty-title">
+                        No Website Yet
+                    </div>
+
+                </div>
+
+                <div class="code-content"
+                     id="codeContent"
+                     style="display:none">
+
+                    <div class="line-numbers"
+                         id="lineNumbers"></div>
+
+                    <div class="code-display"
+                         id="codeDisplay"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div class="panel"
+             id="panel-preview">
+
+            <div class="preview-container">
+
+                <iframe class="preview-frame"
+                        id="previewFrame"></iframe>
+
+            </div>
+
+        </div>
+
+        <!-- SPLIT PANEL -->
+        <div class="split-panel"
+             id="panel-split">
+
+            <div class="split-left">
+
+                <div class="code-container">
+
+                    <div class="code-content"
+                         id="splitCodeContent"
+                         style="display:none">
+
+                        <div class="line-numbers"
+                             id="splitLineNumbers"></div>
+
+                        <div class="code-display"
+                             id="splitCodeDisplay"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="split-right">
+
+                <iframe class="preview-frame"
+                        id="splitPreviewFrame"></iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="loader-overlay" id="loaderOverlay">
+
+    <div class="loader-box">
+
+        <div class="loader-spinner"></div>
+
+        <div class="loader-text">
+            Generating Website...
+        </div>
+
+    </div>
+
+</div>
+
+<input type="file"
+       id="imageInput"
+       hidden>
+
+<input type="file"
+       id="docInput"
+       hidden>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="auth.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
